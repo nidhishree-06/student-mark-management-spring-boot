@@ -1,0 +1,133 @@
+/* Custom styles for Student Mark Management System */
+
+/* G15: Dark slate-blue header bar */
+.bg-primary-custom {
+    background-color: #2c3e6b !important;
+}
+
+/* Summary cards */
+.summary-card {
+    border-left: 4px solid #2c3e6b;
+    transition: transform 0.2s;
+}
+
+.summary-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+}
+
+.summary-icon {
+    font-size: 1.5rem;
+    color: #2c3e6b;
+    margin-bottom: 0.5rem;
+}
+
+/* Table styles */
+.table th {
+    white-space: nowrap;
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+/* Badge styles for pass/fail/distinction */
+.badge-distinction {
+    background-color: #198754 !important;
+}
+
+.badge-pass {
+    background-color: #0d6efd !important;
+}
+
+.badge-fail {
+    background-color: #dc3545 !important;
+}
+
+/* Action buttons in table */
+.btn-action {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+    margin: 0 2px;
+}
+
+/* Modal header customization */
+.modal-header .btn-close-white {
+    filter: brightness(0) invert(1);
+}
+
+/* Loading spinner */
+#loadingSpinner {
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Responsive adjustments */
+@media (max-width: 576px) {
+    .navbar-brand {
+        font-size: 1rem;
+    }
+
+    .summary-card .card-title {
+        font-size: 1.25rem;
+    }
+
+    .btn-action {
+        padding: 0.2rem 0.4rem;
+        font-size: 0.75rem;
+    }
+}
+
+/* Pagination */
+.pagination .page-link {
+    color: #2c3e6b;
+}
+
+.pagination .page-item.active .page-link {
+    background-color: #2c3e6b;
+    border-color: #2c3e6b;
+    color: #fff;
+}
+
+/* Toast positioning */
+.toast-container {
+    z-index: 1100;
+}
+
+/* Report active label */
+#activeReportLabel .badge {
+    font-weight: normal;
+}
+
+/* Footer always at bottom */
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+/* Card header consistency */
+.card-header h5 {
+    color: #2c3e6b;
+}
+
+/* Rank column highlight */
+.rank-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: #2c3e6b;
+    color: white;
+    font-weight: bold;
+    font-size: 0.85rem;
+}
