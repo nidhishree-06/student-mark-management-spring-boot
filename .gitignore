@@ -1,0 +1,28 @@
+# Ignore build output
+target/
+dist/
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment files (never commit secrets)
+.env
+
+# Logs
+*.log
+spring.log
+
+# Maven wrapper jar is intentionally committed
+!.mvn/wrapper/maven-wrapper.jar

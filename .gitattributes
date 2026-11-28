@@ -1,0 +1,6 @@
+# Normalize line endings for cross-platform builds
+* text=auto
+
+# Shell scripts and Maven wrapper must use LF even on Windows
+*.sh text eol=lf
+mvnw text eol=lf
