@@ -1,0 +1,142 @@
+﻿======================================================================
+Student Mark Management System - Live API Test Output
+Profile: h2 (in-memory MySQL-compatible) | Date: 2026-11-28 23:55:38
+======================================================================
+
+--- 0. Health Check: GET /actuator/health ---
+HTTP/1.1 200 
+Content-Type: application/vnd.spring-boot.actuator.v3+json
+Transfer-Encoding: chunked
+Date: Sat, 28 Nov 2026 18:25:38 GMT
+
+{"status":"UP"}
+
+
+--- 1. MarkDisplay: GET /api/v1/marks ---
+HTTP/1.1 200 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Sat, 28 Nov 2026 18:25:38 GMT
+
+[{"studentId":1,"studentName":"Amit Sharma","subject":"Mathematics","marks":85,"examDate":"2026-03-15"},{"studentId":2,"studentName":"Priya Patel","subject":"Mathematics","marks":72,"examDate":"2026-03-15"},{"studentId":3,"studentName":"Rahul Kumar","subject":"Physics","marks":45,"examDate":"2026-04-10"},{"studentId":4,"studentName":"Sneha Reddy","subject":"Physics","marks":91,"examDate":"2026-04-10"},{"studentId":5,"studentName":"Vikram Singh","subject":"Chemistry","marks":33,"examDate":"2026-05-20"},{"studentId":6,"studentName":"Anita Desai","subject":"Chemistry","marks":78,"examDate":"2026-05-20"},{"studentId":7,"studentName":"Kiran Joshi","subject":"English","marks":56,"examDate":"2026-06-05"},{"studentId":8,"studentName":"Meera Nair","subject":"English","marks":88,"examDate":"2026-06-05"},{"studentId":9,"studentName":"Arjun Verma","subject":"Computer Science","marks":95,"examDate":"2026-07-12"},{"studentId":10,"studentName":"Divya Gupta","subject":"Computer Science","marks":62,"examDate":"2026-07-12"},{"studentId":11,"studentName":"Suresh Menon","subject":"Mathematics","marks":38,"examDate":"2026-03-15"},{"studentId":12,"studentName":"Pooja Iyer","subject":"Physics","marks":85,"examDate":"2026-04-10"},{"studentId":13,"studentName":"Ravi Shankar","subject":"Chemistry","marks":50,"examDate":"2026-05-20"},{"studentId":14,"studentName":"Lakshmi Rao","subject":"English","marks":29,"examDate":"2026-06-05"},{"studentId":15,"studentName":"Naveen Pillai","subject":"Computer Science","marks":75,"examDate":"2026-07-12"}]
+
+
+--- 2. MarkAdd: POST /api/v1/marks (201 + Location) ---
+HTTP/1.1 201 
+Location: /api/v1/marks/16
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Sat, 28 Nov 2026 18:25:38 GMT
+
+{"studentId":16,"studentName":"Rohan Das","subject":"Mathematics","marks":89,"examDate":"2026-08-15"}
+
+
+--- 3. MarkGetById: GET /api/v1/marks/16 (200) ---
+HTTP/1.1 200 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Sat, 28 Nov 2026 18:25:38 GMT
+
+{"studentId":16,"studentName":"Rohan Das","subject":"Mathematics","marks":89,"examDate":"2026-08-15"}
+
+
+--- 4. MarkUpdate: PUT /api/v1/marks/16 (200) ---
+HTTP/1.1 200 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Sat, 28 Nov 2026 18:25:38 GMT
+
+{"studentId":16,"studentName":"Rohan Das Updated","subject":"Physics","marks":93,"examDate":"2026-08-16"}
+
+
+--- 5. MarkDelete: DELETE /api/v1/marks/16 (204) ---
+HTTP/1.1 204 
+Date: Sat, 28 Nov 2026 18:25:38 GMT
+
+
+
+--- 6. Rep Threshold: GET /api/v1/marks/reports/threshold?minMarks=75 (200) ---
+HTTP/1.1 200 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Sat, 28 Nov 2026 18:25:38 GMT
+
+[{"studentId":1,"studentName":"Amit Sharma","subject":"Mathematics","marks":85,"examDate":"2026-03-15"},{"studentId":4,"studentName":"Sneha Reddy","subject":"Physics","marks":91,"examDate":"2026-04-10"},{"studentId":6,"studentName":"Anita Desai","subject":"Chemistry","marks":78,"examDate":"2026-05-20"},{"studentId":8,"studentName":"Meera Nair","subject":"English","marks":88,"examDate":"2026-06-05"},{"studentId":9,"studentName":"Arjun Verma","subject":"Computer Science","marks":95,"examDate":"2026-07-12"},{"studentId":12,"studentName":"Pooja Iyer","subject":"Physics","marks":85,"examDate":"2026-04-10"},{"studentId":15,"studentName":"Naveen Pillai","subject":"Computer Science","marks":75,"examDate":"2026-07-12"}]
+
+
+--- 7. Rep Subject: GET /api/v1/marks/reports/subject?subject=mathematics (200) ---
+HTTP/1.1 200 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Sat, 28 Nov 2026 18:25:38 GMT
+
+[{"studentId":1,"studentName":"Amit Sharma","subject":"Mathematics","marks":85,"examDate":"2026-03-15"},{"studentId":2,"studentName":"Priya Patel","subject":"Mathematics","marks":72,"examDate":"2026-03-15"},{"studentId":11,"studentName":"Suresh Menon","subject":"Mathematics","marks":38,"examDate":"2026-03-15"}]
+
+
+--- 8. Rep TopScorers: GET /api/v1/marks/reports/top?limit=5 (200) ---
+HTTP/1.1 200 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Sat, 28 Nov 2026 18:25:38 GMT
+
+[{"studentId":9,"studentName":"Arjun Verma","subject":"Computer Science","marks":95,"examDate":"2026-07-12"},{"studentId":4,"studentName":"Sneha Reddy","subject":"Physics","marks":91,"examDate":"2026-04-10"},{"studentId":8,"studentName":"Meera Nair","subject":"English","marks":88,"examDate":"2026-06-05"},{"studentId":1,"studentName":"Amit Sharma","subject":"Mathematics","marks":85,"examDate":"2026-03-15"},{"studentId":12,"studentName":"Pooja Iyer","subject":"Physics","marks":85,"examDate":"2026-04-10"}]
+
+
+--- 9. Error - marks=101: POST /api/v1/marks (400) ---
+HTTP/1.1 400 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Sat, 28 Nov 2026 18:25:38 GMT
+Connection: close
+
+{"timestamp":"2026-11-28T23:55:38","status":400,"error":"Bad Request","message":"Validation failed","path":"/api/v1/marks","fieldErrors":{"marks":"Marks must be between 0 and 100"}}
+
+
+--- 10. Error - blank subject: POST /api/v1/marks (400) ---
+HTTP/1.1 400 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Sat, 28 Nov 2026 18:25:38 GMT
+Connection: close
+
+{"timestamp":"2026-11-28T23:55:38","status":400,"error":"Bad Request","message":"Validation failed","path":"/api/v1/marks","fieldErrors":{"subject":"Subject is required"}}
+
+
+--- 11. Error - GET missing ID 9999 (404) ---
+HTTP/1.1 404 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Sat, 28 Nov 2026 18:25:38 GMT
+
+{"timestamp":"2026-11-28T23:55:38","status":404,"error":"Not Found","message":"Student mark not found with ID: 9999","path":"/api/v1/marks/9999"}
+
+
+--- 12. Error - DELETE missing ID 9999 (404) ---
+HTTP/1.1 404 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Sat, 28 Nov 2026 18:25:38 GMT
+
+{"timestamp":"2026-11-28T23:55:38","status":404,"error":"Not Found","message":"Student mark not found with ID: 9999","path":"/api/v1/marks/9999"}
+
+
+--- 13. Error - limit=0 (400) ---
+HTTP/1.1 400 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Sat, 28 Nov 2026 18:25:38 GMT
+Connection: close
+
+{"timestamp":"2026-11-28T23:55:38","status":400,"error":"Bad Request","message":"Limit must be between 1 and 100","path":"/api/v1/marks/reports/top"}
+
+
+--- 14. Error - minMarks=abc (400) ---
+HTTP/1.1 400 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Sat, 28 Nov 2026 18:25:38 GMT
+Connection: close
+
+{"timestamp":"2026-11-28T23:55:38","status":400,"error":"Bad Request","message":"Invalid value 'abc' for parameter 'minMarks'. Expected type: Integer","path":"/api/v1/marks/reports/threshold"}
+
+
