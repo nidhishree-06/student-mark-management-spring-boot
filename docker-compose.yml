@@ -1,0 +1,36 @@
+services:
+  # MySQL 8 database
+  db:
+    image: mysql:8.0
+    container_name: student-marks-db
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: student_marks_db
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Spring Boot application
+  app:
+    build: .
+    container_name: student-marks-app
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:mysql://db:3306/student_marks_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      DB_USERNAME: root
+      DB_PASSWORD: root
+      DDL_AUTO: update
+      APP_SEED_ENABLED: "true"
+    ports:
+      - "8080:8080"
+
+volumes:
+  mysql-data:
