@@ -3,10 +3,13 @@
 FROM eclipse-temurin:17-jdk AS build
 WORKDIR /app
 
+# Install unzip for Maven wrapper archive extraction
+RUN apt-get update && apt-get install -y --no-install-recommends unzip && rm -rf /var/lib/apt/lists/*
+
 # Copy Maven wrapper and pom.xml first (for Docker layer caching)
 COPY .mvn/ .mvn/
 COPY mvnw pom.xml ./
-RUN chmod +x mvnw
+RUN sed -i 's/\r$//' mvnw && chmod +x mvnw
 
 # Download dependencies (cached unless pom.xml changes)
 RUN ./mvnw dependency:go-offline -B

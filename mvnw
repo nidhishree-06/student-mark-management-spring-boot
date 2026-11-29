@@ -29,7 +29,15 @@ if [ -z "$MAVEN_CMD" ]; then
         echo "Error: curl or wget is required to download Maven" >&2
         exit 1
     fi
-    unzip -qo "$MAVEN_HOME/maven.zip" -d "$MAVEN_HOME"
+    if command -v unzip > /dev/null; then
+        unzip -qo "$MAVEN_HOME/maven.zip" -d "$MAVEN_HOME"
+    elif command -v jar > /dev/null; then
+        (cd "$MAVEN_HOME" && jar xf "$MAVEN_HOME/maven.zip")
+        chmod +x "$MAVEN_HOME"/apache-maven-*/bin/*
+    else
+        echo "Error: unzip or jar is required to extract Maven" >&2
+        exit 1
+    fi
     rm -f "$MAVEN_HOME/maven.zip"
     MAVEN_CMD=$(find "$MAVEN_HOME" -name 'mvn' -path '*/bin/mvn' | head -1)
 fi
