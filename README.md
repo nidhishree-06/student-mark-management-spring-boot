@@ -183,3 +183,6 @@ Tests use an H2 in-memory database automatically (via `application-test.properti
 ## License
 
 This project is for educational / lab evaluation purposes.
+
+## Final deployed link 
+https://student-mark-management-spring-boot.onrender.com
