@@ -197,14 +197,29 @@ Tests use an H2 in-memory database automatically (via `application-test.properti
 
 ## Screenshots
 
-### Home Page
+### 1. Home Page
 ![Home Page](docs/screenshots/01-initial-table.png)
 
-### Add Student
+### 2. Add Student
 ![Add Student](docs/screenshots/02-add-modal.png)
 
-### Student Records
+### 3. Student Records
 ![Student Records](docs/screenshots/04-after-add.png)
+
+### 4. Edit Student Details
+![Edit Student](docs/screenshots/05-edit-modal.png)
+
+### 5. Input Validation
+![Validation](docs/screenshots/03-validation-errors.png)
+
+### 6. Delete Student
+![Delete Confirmation](docs/screenshots/06-delete-confirmation.png)
+
+### 7. Subject-wise Report
+![Subject Report](docs/screenshots/08-report-subject.png)
+
+### 8. Top Scorers Report
+![Top Scorers](docs/screenshots/09-report-top-scorers.png)
 
 ## License
 
