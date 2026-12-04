@@ -4,6 +4,18 @@
 
 A production-quality **Student Mark Management System** built with Spring Boot 3.5.x REST API and a Bootstrap 5 / Vanilla JavaScript frontend. Provides full CRUD operations for student marks and three report endpoints: threshold filtering, subject filtering, and top-N scorers ranking.
 
+## Key Features
+
+- Add student marks
+- View all student records
+- Update student marks
+- Delete student records
+- Search student records by ID
+- Generate reports based on minimum marks
+- Filter reports by subject
+- Display top-performing students
+- Input validation and error handling
+
 ## Architecture
 
 ```mermaid
@@ -180,9 +192,28 @@ Tests use an H2 in-memory database automatically (via `application-test.properti
 | 12 | Database rows (`SELECT * FROM StudentMarks;` in H2 console) | [12-h2-console-rows.png](docs/screenshots/12-h2-console-rows.png) |
 | 13 | Manual screenshot instructions (`./mvnw test` & MySQL CLI) | [MISSING.md](docs/screenshots/MISSING.md) |
 
+
+
+
+## Screenshots
+
+### Home Page
+![Home Page](docs/screenshots/01-initial-table.png)
+
+### Add Student
+![Add Student](docs/screenshots/02-add-modal.png)
+
+### Student Records
+![Student Records](docs/screenshots/04-after-add.png)
+
 ## License
 
 This project is for educational / lab evaluation purposes.
 
 ## Final deployed link 
 https://student-mark-management-spring-boot.onrender.com
+
+## Author
+
+- Name: Nidhishree Manjunath Naik
+- USN: 4AL24CS136
